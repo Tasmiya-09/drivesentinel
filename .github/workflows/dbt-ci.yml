@@ -42,6 +42,10 @@ jobs:
                 location: us-east1
           EOF
 
+      - name: Install dbt packages
+        working-directory: drivesentinel_dbt
+        run: dbt deps
+
       - name: Run dbt build
         working-directory: drivesentinel_dbt
         run: dbt build
