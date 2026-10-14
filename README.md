@@ -1,100 +1,100 @@
-﻿# \# DriveSentinel
+﻿\# DriveSentinel
 
-# 
 
-# A data platform that turns daily health reports from \~354,000 real hard drives into two answers: \*\*which drive models fail the most\*\* (for a manager deciding what to stop buying), and \*\*which drives should be replaced now\*\* (for a technician's daily queue).
 
-# 
+A data platform that turns daily health reports from \~354,000 real hard drives into two answers: \*\*which drive models fail the most\*\* (for a manager deciding what to stop buying), and \*\*which drives should be replaced now\*\* (for a technician's daily queue).
 
-# Built on one quarter (Q2 2026) of Backblaze's publicly available hard drive dataset: 354,415 drives, 1,498 failures, \~31.5M drive-days, published AFR of 1.73%.
 
-# 
 
-# \## Pipeline
+Built on one quarter (Q2 2026) of Backblaze's publicly available hard drive dataset: 354,415 drives, 1,498 failures, \~31.5M drive-days, published AFR of 1.73%.
 
-# 
 
-# Backblaze CSVs (91 files, 11.7 GB)
 
-# &#x20;     -> Python + DuckDB: trim to \~11 columns, merge, fix types
+\## Pipeline
 
-# One Parquet file
 
-# &#x20;     -> bq load
 
-# BigQuery (sandbox mode, no billing)
+Backblaze CSVs (91 files, 11.7 GB)
 
-# &#x20;     -> dbt: models + tests + reconciliation check
+&#x20;     -> Python + DuckDB: trim to \~11 columns, merge, fix types
 
-# &#x20; -> Node/TypeScript API            Power BI dashboard (manager view)
+One Parquet file
 
-# &#x20;     -> React app (technician view)
+&#x20;     -> bq load
 
-# &#x20;     -> Docker container (Cloud Run deployment-ready)
+BigQuery (sandbox mode, no billing)
 
-# 
+&#x20;     -> dbt: models + tests + reconciliation check
 
-# GitHub Actions runs `dbt build` (every model + every test) on every push to main.
+&#x20; -> Node/TypeScript API            Power BI dashboard (manager view)
 
-# 
+&#x20;     -> React app (technician view)
 
-# \## Results
+&#x20;     -> Docker container (Cloud Run deployment-ready)
 
-# 
 
-# | Metric | This project | Backblaze published |
 
-# |---|---|---|
+GitHub Actions runs `dbt build` (every model + every test) on every push to main.
 
-# | Fleet AFR | 1.74% | 1.73% |
 
-# 
 
-# \- Worst reliable model: HGST HUH721212ALN604 - 7.63% AFR, \~4.4x the fleet average, backed by 861K+ drive-days
+\## Results
 
-# \- SMART warning lift: drives flagged the day before failing fail at \~48x the rate of clean drives (16.44% vs 0.34% AFR)
 
-# \- Drive risk queue: active drives currently showing warning signs, ranked by flag count
 
-# 
+| Metric | This project | Backblaze published |
 
-# \## What's in this repo
+|---|---|---|
 
-# 
+| Fleet AFR | 1.74% | 1.73% |
 
-# \- merge\_data.py, model\_afr.py, smart\_lift.py, drive\_risk.py - local DuckDB scripts, first-pass analysis
 
-# \- drivesentinel\_dbt/ - dbt project: staging model, 4 mart models, 6 tests including the AFR reconciliation check
 
-# \- .github/workflows/dbt-ci.yml - CI, runs dbt build on every push
+\- Worst reliable model: HGST HUH721212ALN604 - 7.63% AFR, \~4.4x the fleet average, backed by 861K+ drive-days
 
-# \- DriveSentinel\_Dashboard.pbix - Power BI dashboard
+\- SMART warning lift: drives flagged the day before failing fail at \~48x the rate of clean drives (16.44% vs 0.34% AFR)
 
-# \- api/ - Node/TypeScript API serving BigQuery data, with Dockerfile and DEPLOYMENT.md
+\- Drive risk queue: active drives currently showing warning signs, ranked by flag count
 
-# \- frontend/ - React/TypeScript technician replacement queue app
 
-# 
 
-# \## Stack
+\## What's in this repo
 
-# 
 
-# BigQuery, dbt, Power BI, GitHub Actions, Node.js/TypeScript, React, Docker
 
-# 
+\- merge\_data.py, model\_afr.py, smart\_lift.py, drive\_risk.py - local DuckDB scripts, first-pass analysis
 
-# \## What this is not
+\- drivesentinel\_dbt/ - dbt project: staging model, 4 mart models, 6 tests including the AFR reconciliation check
 
-# 
+\- .github/workflows/dbt-ci.yml - CI, runs dbt build on every push
 
-# \- Not machine learning - rule-based SMART flags plus statistics
+\- DriveSentinel\_Dashboard.pbix - Power BI dashboard
 
-# \- Not real-time - one quarterly batch
+\- api/ - Node/TypeScript API serving BigQuery data, with Dockerfile and DEPLOYMENT.md
 
-# \- Not a production system - a portfolio proof of concept on public data
+\- frontend/ - React/TypeScript technician replacement queue app
 
-# 
 
-# Data courtesy of Backblaze: https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data
+
+\## Stack
+
+
+
+BigQuery, dbt, Power BI, GitHub Actions, Node.js/TypeScript, React, Docker
+
+
+
+\## What this is not
+
+
+
+\- Not machine learning - rule-based SMART flags plus statistics
+
+\- Not real-time - one quarterly batch
+
+\- Not a production system - a portfolio proof of concept on public data
+
+
+
+Data courtesy of Backblaze: https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data
 
